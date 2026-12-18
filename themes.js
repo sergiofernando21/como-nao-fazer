@@ -12,11 +12,11 @@ window.THEMES = {
     health: ['Alergia a frutos do mar', 'Tipo sanguíneo AB−', 'Asma leve', 'Usa óculos de grau 4', 'Nenhuma condição'],
     cur: 'SK$', doc: 'Registro do Cidadão (RC)', docPre: 'RC-', phone: '+999', bank: 'Banco Sakura', pay: 'SakuraPay', school: 'Escola Municipal Sakura', app: 'Agenda Escolar Sakura',
     people: ['Hana Yumehara', 'Ren Kurogane', 'Aoi Shiranui', 'Kaito Hoshikawa'],
-    guide: { name: 'MetalHero', role: 'robô do Esquadrão Privacidade' }, villain: 'Kaiju Vazador',
+    guide: { name: 'MetalGuardian', role: 'robô do Esquadrão Privacidade' }, villain: 'Kaiju Vazador',
     quips: ["Ataque especial: Mascaramento Relâmpago!", "Kaiju da semana: o Planilhão Público. Ele cresce a cada compartilhamento!", "Esse vacilo merecia episódio duplo com final em suspense.", "Até o vilão de capa teria pedido consentimento.", "Senha compartilhada? Nem um esquadrão de cinco cores divide o mesmo capacete.", "Transformação incompleta: esqueceram o RIPD no laboratório secreto.", "Próximo episódio: a vingança do backup esquecido.", "O Kaiju Vazador adora senha 123456. Não alimente o kaiju!"],
     medal: 'Insígnia anti-vazamento',
     puns: {
-      hello: 'Esquadrão Privacidade, transformar! Eu sou o MetalHero e vou apontar cada vacilo antes que o Kaiju Vazador ataque.',
+      hello: 'Esquadrão Privacidade, transformar! Eu sou o MetalGuardian e vou apontar cada vacilo antes que o Kaiju Vazador ataque.',
       ok: 'Golpe especial: Consentimento Válido! Acertou.',
       fail: 'O Kaiju Vazador escapou desta vez. Bora rever?',
       found: 'Vacilo detectado! Episódio especial de explicação:',
