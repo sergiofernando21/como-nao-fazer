@@ -52,7 +52,7 @@ window.THEMES = {
   },
   sci: {
     label: { pt: 'Sci-Fi', en: 'Sci-Fi' },
-    country: 'Colônia Nova Terra', org: 'Comando da Estação Órion', portal: 'Órion Conecta', dom: 'colonia-orion.example',
+    country: 'Colônia Nova Terra', org: 'Comando da Estação Órion', orgG: 'm', portal: 'Órion Conecta', dom: 'colonia-orion.example',
     prov: ['Anel Interno', 'Setor Hidropônico', 'Doca Lunar'], city: ['Módulo Aurora', 'Habitat Kepler', 'Cúpula Vega', 'Estação Nadir'],
     street: ['Corredor C-12', 'Passarela da Gravidade Zero', 'Túnel dos Reatores', 'Anel de Observação 4', 'Rampa da Doca 9', 'Galeria Hidropônica'],
     given: ['Nova', 'Orion', 'Lyra', 'Zed', 'Kira', 'Atlas', 'Vega', 'Juno', 'Rhea', 'Cass', 'Io', 'Tycho'],
@@ -77,7 +77,7 @@ window.THEMES = {
   },
   corp: {
     label: { pt: 'Realista', en: 'Realistic' },
-    country: 'Data City', org: 'Prefeitura de Data City', portal: 'Prefeitura Digital', dom: 'portal-cidadao.example',
+    country: 'Data City', org: 'Prefeitura de Data City', portal: 'Prefeitura Digital', portalG: 'f', dom: 'portal-cidadao.example',
     prov: ['Estado do Litoral', 'Estado da Serra'], city: ['Data City', 'Vila Modelo', 'Campo Teste', 'Serra Amostra'],
     street: ['Rua Um', 'Avenida Central', 'Travessa das Palmeiras', 'Rua do Comércio', 'Alameda das Flores', 'Avenida do Porto'],
     given: ['Ana', 'Bruno', 'Carla', 'Diego', 'Elisa', 'Fábio', 'Giovana', 'Heitor', 'Iara', 'Júlio', 'Lívia', 'Márcio'],

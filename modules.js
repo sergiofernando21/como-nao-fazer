@@ -32,11 +32,6 @@ window.MODULES = [
       fix: ['Separar aceite dos termos de consentimento para finalidades opcionais', 'Nomear cada finalidade e cada categoria de destinatário', 'Avaliar se outra base legal é mais adequada que o consentimento'],
       adv: 'Consentimento não é “a” base legal: para executar o contrato, use art. 7º, V; para o que é opcional, consentimento específico.' }
   ],
-  quiz: [
-    { q: 'Uma caixa “Aceito receber ofertas” vem marcada por padrão. Isso é consentimento válido?', o: ['Sim, o usuário pode desmarcar', 'Não, falta manifestação inequívoca', 'Sim, se estiver na política de privacidade'], a: 1, why: 'Inércia não é manifestação. O GDPR diz isso expressamente no Considerando 32, e a LGPD exige manifestação inequívoca (art. 5º, XII).' },
-    { q: 'Como deve ser a revogação do consentimento?', o: ['Por carta registrada', 'Gratuita e tão fácil quanto dar', 'Só após 12 meses'], a: 1, why: 'LGPD art. 8º, §5º: procedimento gratuito e facilitado. GDPR art. 7(3): tão fácil quanto dar.' },
-    { q: '“Você concorda com o uso dos dados para quaisquer fins.” Qual o problema?', o: ['Nenhum, está escrito', 'Autorização genérica é nula', 'Só vale com assinatura digital'], a: 1, why: 'LGPD art. 8º, §4º: consentimento deve se referir a finalidades determinadas; autorizações genéricas são nulas.' }
-  ],
   aula: { obj: 'Reconhecer consentimento inválido e redesenhar um banner de cookies equilibrado.', dur: '50 min',
     steps: ['5 min — Abrir a cena e pedir que a turma ache os 3 erros sem ler as explicações', '10 min — Revelar os marcadores e discutir LGPD art. 8º e Considerando 32', '20 min — Em grupos, redesenhar o banner no papel: duas camadas, botões equivalentes', '10 min — Quiz do módulo', '5 min — Fechamento: quando NÃO usar consentimento'],
     disc: ['Se um serviço é gratuito, ele pode exigir consentimento para publicidade?', 'Qual base legal faria mais sentido para enviar o boleto do cliente?'] }
@@ -73,11 +68,6 @@ window.MODULES = [
       adv: 'Mascaramento é controle de exibição; pseudonimização e criptografia em repouso protegem a base. Use os três em camadas.',
       dev: 'Aplique a máscara no backend (DTO por perfil), nunca só no CSS ou no frontend.' }
   ],
-  quiz: [
-    { q: 'O que é o princípio do mínimo privilégio?', o: ['Dar acesso a todos para agilizar', 'Dar só o acesso necessário para a função', 'Dar acesso por antiguidade'], a: 1, why: 'Cada identidade recebe apenas as permissões necessárias à função, revisadas periodicamente (ISO/IEC 27001 A.5.15 e A.5.18).' },
-    { q: 'Mascarar o documento só no frontend (CSS) resolve?', o: ['Sim', 'Não: o dado completo continua trafegando e pode ser lido', 'Só em celulares'], a: 1, why: 'O dado completo ainda chega ao navegador. A máscara deve ser aplicada no servidor conforme o perfil.' },
-    { q: 'Por que login compartilhado é um problema para a LGPD?', o: ['Porque a senha é curta', 'Porque impede rastrear quem tratou o dado', 'Não é problema'], a: 1, why: 'Sem identidade individual não há trilha confiável (art. 37) nem responsabilização (art. 6º, X).' }
-  ],
   aula: { obj: 'Desenhar uma matriz de perfis de acesso e regras de mascaramento.', dur: '60 min',
     steps: ['10 min — Achar os erros na cena', '15 min — Montar matriz função × dado × ação (ver, editar, exportar)', '20 min — Definir máscaras por perfil', '10 min — Quiz', '5 min — Fechamento'],
     disc: ['Quem deveria poder revelar um dado mascarado?', 'Como provar, em uma auditoria, que a revisão de acesso aconteceu?'] }
@@ -112,11 +102,6 @@ window.MODULES = [
       law: ['ISO/IEC 27001 A.6.3 e A.6.8', 'LGPD art. 50 (boas práticas e governança)'],
       fix: ['Campanhas e simulações periódicas', 'Botão ou e-mail único para reportar suspeitas', 'Reconhecer quem reporta, sem punir quem errou'],
       adv: 'Meça taxa de reporte, não só taxa de clique: uma equipe que reporta rápido encurta o incidente.' }
-  ],
-  quiz: [
-    { q: 'Alguém do “suporte” pede o código que chegou por SMS. O que fazer?', o: ['Passar, se for do suporte', 'Nunca passar o código', 'Passar só metade'], a: 1, why: 'O código de verificação serve para provar que é você. Quem pede o código quer entrar no seu lugar.' },
-    { q: 'Qual gatilho está em “sua conta será bloqueada em 2 horas”?', o: ['Reciprocidade', 'Urgência e medo', 'Prova social'], a: 1, why: 'Prazo curto e ameaça de perda são clássicos para impedir que a vítima pense e verifique.' },
-    { q: 'Qual a melhor forma de verificar uma mensagem do banco?', o: ['Responder a mensagem', 'Ligar no número da mensagem', 'Abrir o app oficial ou ligar no número do cartão'], a: 2, why: 'Use um canal que você já conhece, nunca o que veio na mensagem suspeita.' }
   ],
   aula: { obj: 'Identificar gatilhos de engenharia social e definir um roteiro de verificação de identidade.', dur: '50 min',
     steps: ['10 min — Simulador de golpes (aba Golpes) individualmente', '10 min — Discussão dos gatilhos', '20 min — Grupos escrevem o roteiro de atendimento seguro', '10 min — Quiz'],
@@ -153,11 +138,6 @@ window.MODULES = [
       fix: ['Linguagem simples: o que aconteceu, que dados, riscos, medidas tomadas', 'Orientação prática (trocar senha, atenção a golpes)', 'Contato do encarregado'],
       adv: 'O §1º do art. 48 lista: natureza dos dados, titulares envolvidos, medidas técnicas, riscos, motivos da demora e medidas de mitigação.' }
   ],
-  quiz: [
-    { q: 'Qual o prazo de comunicação de incidente à ANPD pela Res. 15/2024?', o: ['72 horas corridas', '3 dias úteis', '30 dias'], a: 1, why: 'Art. 6º do regulamento: 3 dias úteis, com complementação em até 20 dias úteis. As 72 horas são do GDPR.' },
-    { q: 'Incidentes que não precisaram ser comunicados devem ser registrados?', o: ['Não', 'Sim, por pelo menos 5 anos', 'Só se a imprensa souber'], a: 1, why: 'O regulamento exige registro de incidentes, comunicados ou não, por no mínimo 5 anos.' },
-    { q: 'O que NÃO pode faltar na comunicação ao titular?', o: ['Logotipo da empresa', 'Que dados foram afetados e o que fazer', 'Pedido de desculpas formal'], a: 1, why: 'A pessoa precisa entender o risco e como se proteger (art. 48, §1º).' }
-  ],
   aula: { obj: 'Simular a primeira hora de resposta a um incidente.', dur: '60 min',
     steps: ['10 min — Ler a cena e achar os erros', '25 min — Mesa redonda (tabletop): papéis de TI, jurídico, encarregado e comunicação', '15 min — Redigir a comunicação ao titular em linguagem simples', '10 min — Quiz'],
     disc: ['Quando um incidente NÃO precisa ser comunicado?', 'Quem decide e quem assina a comunicação?'] }
@@ -191,11 +171,6 @@ window.MODULES = [
       law: ['Lei 15.211/2025 (ECA Digital)', 'CDC art. 37, §2º', 'GDPR Considerando 38'],
       fix: ['Nenhum perfilamento para publicidade', 'Desligar compras sem aprovação do responsável', 'Revisar design que estimula uso compulsivo'],
       adv: 'O ECA Digital proíbe publicidade direcionada por perfilamento de crianças e adolescentes e técnicas de análise emocional para induzir consumo.' }
-  ],
-  quiz: [
-    { q: 'Segundo o Enunciado CD/ANPD nº 1/2023, consentimento parental é a única base possível para dados de crianças?', o: ['Sim, sempre', 'Não: outras bases são possíveis se prevalecer o melhor interesse', 'Não há regra'], a: 1, why: 'O Enunciado admite as bases dos arts. 7º e 11, desde que observado e prevalecente o melhor interesse.' },
-    { q: 'Um jogo pode exigir a renda da família para a criança jogar?', o: ['Sim, com consentimento', 'Não: art. 14, §4º', 'Só se for gratuito'], a: 1, why: 'É vedado condicionar a participação a dados além do estritamente necessário.' },
-    { q: 'Qual configuração padrão é adequada para perfis infantis?', o: ['Pública', 'Privada', 'Pública com localização aproximada'], a: 1, why: 'Privacidade por padrão: o mais protetivo deve vir ligado.' }
   ],
   aula: { obj: 'Avaliar um app infantil pela lente do melhor interesse.', dur: '50 min',
     steps: ['10 min — Achar os erros', '20 min — Grupos listam o que o app realmente precisa coletar', '10 min — Discutir ECA Digital e publicidade', '10 min — Quiz'],
@@ -231,11 +206,6 @@ window.MODULES = [
       fix: ['Contrato de operador com instruções, sigilo e devolução/eliminação', 'Acesso pelo sistema, com perfil, em vez de exportações', 'Auditoria do fornecedor'],
       adv: 'O operador só trata segundo instruções lícitas do controlador; responde solidariamente se descumprir (art. 42, §1º, I).' }
   ],
-  quiz: [
-    { q: 'Qual resolução da ANPD aprovou as cláusulas-padrão contratuais?', o: ['Res. 2/2022', 'Res. 15/2024', 'Res. 19/2024'], a: 2, why: 'A Resolução CD/ANPD nº 19/2024 aprovou o regulamento de transferência internacional e as cláusulas-padrão.' },
-    { q: 'Hospedar a base em nuvem fora do país pode ser transferência internacional?', o: ['Nunca', 'Sim', 'Só se for em outro continente'], a: 1, why: 'Se o dado é tratado ou acessível no exterior, há transferência, e ela precisa de mecanismo legal.' },
-    { q: 'Qual instrumento rege a relação com um terceirizado que trata dados por você?', o: ['Contrato de operador', 'Termo de uso', 'Nenhum'], a: 0, why: 'LGPD art. 39 e GDPR art. 28: o operador segue instruções definidas em contrato.' }
-  ],
   aula: { obj: 'Mapear fluxos internacionais de dados de um sistema.', dur: '50 min',
     steps: ['10 min — Achar os erros', '20 min — Desenhar o fluxo de dados com países e fornecedores', '10 min — Escolher o mecanismo para cada fluxo', '10 min — Quiz'],
     disc: ['Ferramentas de IA hospedadas fora do país são transferência?', 'O que muda se o dado estiver criptografado com chave sob seu controle?'] }
@@ -269,11 +239,6 @@ window.MODULES = [
       law: ['LGPD art. 18, IV e VI', 'GDPR art. 17', 'CDC art. 6º, IV'],
       fix: ['Botão de exclusão no próprio app', 'Explicar o que precisa ser mantido por lei e por quanto tempo', 'Confirmar por e-mail a conclusão'],
       adv: 'Eliminação tem exceções (art. 16), como obrigação legal; explique-as em vez de usá-las como desculpa.' }
-  ],
-  quiz: [
-    { q: 'Pode cobrar para responder um pedido de acesso?', o: ['Sim', 'Não, deve ser sem custos', 'Só a partir do segundo pedido'], a: 1, why: 'LGPD art. 18, §5º.' },
-    { q: 'Prazo para a declaração completa de acesso na LGPD?', o: ['15 dias', '30 dias úteis', '90 dias'], a: 0, why: 'Art. 19, II: até 15 dias do requerimento.' },
-    { q: 'A eliminação dos dados é absoluta?', o: ['Sim, sempre', 'Não, há exceções como obrigação legal (art. 16)', 'Só vale para dados sensíveis'], a: 1, why: 'O art. 16 permite conservar para obrigação legal, estudo por órgão de pesquisa, entre outras hipóteses.' }
   ],
   aula: { obj: 'Desenhar o fluxo de atendimento a direitos do titular.', dur: '50 min',
     steps: ['10 min — Erros da cena', '25 min — Fluxo: recebimento, verificação, análise, resposta, registro', '15 min — Quiz e discussão'],
@@ -309,11 +274,6 @@ window.MODULES = [
       fix: ['Envolver o encarregado desde o início', 'Garantir autonomia e acesso à alta gestão'],
       adv: 'A Res. 18/2024 detalha atribuições do encarregado, incluindo orientar sobre boas práticas e participar de avaliações.' }
   ],
-  quiz: [
-    { q: 'Quando fazer o RIPD?', o: ['Depois do lançamento', 'Antes do tratamento de alto risco', 'Só se a ANPD pedir'], a: 1, why: 'Avaliação de impacto é preventiva; no GDPR, obrigatória antes (art. 35).' },
-    { q: 'Qual destes é gatilho típico de alto risco?', o: ['Newsletter', 'Biometria de crianças em larga escala', 'Formulário de contato'], a: 1, why: 'Dado sensível, crianças e larga escala combinados.' },
-    { q: 'Quem deve participar do RIPD?', o: ['Só a TI', 'Encarregado e áreas envolvidas', 'Só o fornecedor'], a: 1, why: 'O encarregado orienta; negócio, TI e jurídico decidem juntos.' }
-  ],
   aula: { obj: 'Esboçar um RIPD de uma página.', dur: '60 min',
     steps: ['10 min — Erros da cena', '30 min — Preencher: descrição, necessidade, riscos, medidas, risco residual', '10 min — Apresentação', '10 min — Quiz'],
     disc: ['Quando a resposta certa do RIPD é “não faça”?', 'Quem aceita o risco residual?'] }
@@ -348,11 +308,6 @@ window.MODULES = [
       fix: ['Testes de equidade antes e depois do lançamento', 'Investigar variáveis que funcionam como proxy (ex.: bairro)', 'Governança com responsáveis e métricas'],
       adv: 'Endereço frequentemente funciona como proxy de renda e raça. Monitorar métricas por grupo é parte do dever de não discriminação.' }
   ],
-  quiz: [
-    { q: 'Qual artigo da LGPD garante revisão de decisões automatizadas?', o: ['Art. 14', 'Art. 20', 'Art. 48'], a: 1, why: 'Art. 20.' },
-    { q: 'Taxa de erro maior em um bairro indica o quê?', o: ['Nada', 'Possível viés por proxy', 'Problema de servidor'], a: 1, why: 'Variáveis como bairro podem reproduzir desigualdades e gerar discriminação.' },
-    { q: 'Qual a situação do PL 2338/2023 (Marco da IA) no Brasil?', o: ['Já é lei', 'Aprovado no Senado, em análise na Câmara', 'Arquivado'], a: 1, why: 'Aprovado pelo Senado em dez/2024 e enviado à Câmara, onde segue em análise.' }
-  ],
   aula: { obj: 'Avaliar um sistema de decisão automatizada quanto a transparência, revisão e viés.', dur: '50 min',
     steps: ['10 min — Erros da cena', '20 min — Grupos escrevem a “explicação ao cidadão” da decisão', '10 min — Discussão sobre proxies', '10 min — Quiz'],
     disc: ['O que é uma revisão humana de verdade?', 'Usar IA generativa no atendimento é transferência internacional?'] }
@@ -386,11 +341,6 @@ window.MODULES = [
       law: ['Marco Civil arts. 10, 13 e 15', 'LGPD arts. 15–16 (término do tratamento)', 'ISO/IEC 27001 A.8.15'],
       fix: ['Definir retenção conforme norma aplicável', 'Acesso restrito, com trilha', 'Eliminação segura ao fim do prazo'],
       adv: 'Logs têm dupla natureza: evidência de segurança e dado pessoal. Retenção e acesso precisam ser justificados.' }
-  ],
-  quiz: [
-    { q: 'Qual artigo da LAI trata de informações pessoais?', o: ['Art. 10', 'Art. 31', 'Art. 50'], a: 1, why: 'A LAI, art. 31, disciplina o tratamento de informações pessoais.' },
-    { q: 'Publicar o endereço residencial de servidores no portal da transparência é adequado?', o: ['Sim, é transparência', 'Não, falha no teste de necessidade', 'Só para cargos de chefia'], a: 1, why: 'O interesse público é sobre a função e o gasto, não sobre onde a pessoa mora.' },
-    { q: 'O que a LGPD exige do poder público quanto às hipóteses de tratamento?', o: ['Nada', 'Informar publicamente as hipóteses e indicar encarregado', 'Pedir consentimento sempre'], a: 1, why: 'Art. 23, I e III.' }
   ],
   aula: { obj: 'Equilibrar transparência e proteção de dados em um portal público.', dur: '50 min',
     steps: ['10 min — Erros da cena', '20 min — Revisar coluna por coluna de um portal de transparência', '10 min — Discutir compartilhamento entre órgãos', '10 min — Quiz'],

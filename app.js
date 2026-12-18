@@ -5,6 +5,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} } };
 const D = Object.assign({ profile: null, level: 'int', theme: 'pop', lang: 'pt', name: '', interests: [], instr: false, seen: {}, quiz: {}, golpes: {}, contrast: false, fs: 100, diag: { a: {}, meta: {} }, diagDone: false, tr: {}, medals: [], labFix: false, qround: {}, qdraw: {}, qpass: {}, consent: null }, store.get('lab2', {}));
 const save = () => store.set('lab2', D);
+if (D.qv !== 2) { D.quiz = {}; D.qround = {}; D.qdraw = {}; D.qv = 2; save() } /* banco de questões refeito em casos: respostas antigas não valem mais */
 let L = I18N[D.lang], T = THEMES[D.theme];
 const MOD = Object.fromEntries(MODULES.map(m => [m.id, m]));
 const main = $('#conteudo');
@@ -54,6 +55,9 @@ function kb(q) { const s = q.toLowerCase(); const h = KB.find(([k]) => k.some(x 
 let CIT = [], DOCN = '';
 function tok(s) {
   const m = { org: T.org, country: T.country, city: T.city[0], prov: T.prov[0], dom: T.dom, cur: T.cur, doc: T.doc, bank: T.bank, pay: T.pay, school: T.school, app: T.app, portal: T.portal, street: T.street[0], docnum: DOCN, p0: T.people[0], p1: T.people[1], p2: T.people[2], p3: T.people[3] };
+  const F = { da: 'do', na: 'no', pela: 'pelo', a: 'o', 'à': 'ao' }, M = Object.fromEntries(Object.entries(F).map(([f, m]) => [m, f])); /* artigo antes de {org}/{portal} segue o gênero definido no tema */
+  for (const [k, g] of [['org', T.orgG || 'f'], ['portal', T.portalG || 'm']]) { const G = g === 'm' ? F : M;
+    s = s.replace(new RegExp(`(^|[^\\p{L}])(da|na|pela|a|à|do|no|pelo|o|ao|Da|Na|Pela|A|À|Do|No|Pelo|O|Ao)(\\s+)(?=\\{${k}\\})`, 'gu'), (x, pre, art, sp) => { const l = art.toLowerCase(), r = G[l] || l; return pre + (art[0] !== l[0] ? r[0].toUpperCase() + r.slice(1) : r) + sp }) }
   return s.replace(/\{(\w+)\}/g, (x, k) => m[k] ?? x);
 }
 function dv(d) { let s = 0; for (let i = 0; i < d.length; i++) s += d[i] * (d.length + 1 - i); const r = (s * 10) % 11; return r === 10 ? 0 : r }
@@ -242,10 +246,12 @@ V.mod = m => {
   <div class="row" id="qround" style="margin-top:14px">${roundDone ? `<p style="margin:0"><b>${st.ok}/${QN}</b> ${en() ? 'correct' : 'acertos'} · ${st.ok >= QPASS ? esc(T.puns.ok) : esc(T.puns.fail)}</p>` : ''}<button class="btn ghost" data-act="qnew" data-m="${m.id}">${en() ? 'New round' : 'Nova rodada'}</button></div>
   <nav class="mnav" aria-label="${L.modules}">${prev ? `<a class="btn ghost" href="#m-${prev.id}">← ${esc(en() ? prev.en : prev.t)}</a>` : '<span></span>'}${next ? `<a class="btn acc" href="#m-${next.id}">${esc(en() ? next.en : next.t)} →</a>` : `<a class="btn acc" href="#conquistas">${L.nav.conquistas} →</a>`}</nav></div></section>`;
 };
+function qpinN(m, id) { const ids = [...m.scene.matchAll(/\[\[pin:(\w+)\]\]/g)].map(x => x[1]); return ids.indexOf(id) + 1 }
 function quizQ(m, x, qi, ans, tr, num) {
-  const q = tr?.q || x.q, o = tr?.o || x.o, why = tr?.why || x.why, done = ans !== undefined;
-  return `<fieldset class="qq"><legend>${num || qi + 1}. ${esc(q)}</legend>${o.map((op, oi) => `<label class="qo ${done ? (oi === x.a ? 'right' : oi === ans ? 'bad' : '') : ''}"><input type="radio" name="q-${m.id}-${qi}" value="${oi}" ${done ? 'disabled' : ''} ${ans === oi ? 'checked' : ''}> ${esc(op)}</label>`).join('')}
-  ${done ? `<div class="box ${ans === x.a ? 'g' : 'r'}" role="status"><h4>${ans === x.a ? esc(T.puns.ok) : esc(T.puns.fail)}</h4><p style="margin:0">${esc(why)}</p></div>` : `<button class="btn" data-act="qa" data-m="${m.id}" data-q="${qi}">${L.check}</button>`}</fieldset>`;
+  const s = tok(tr?.s || x.s || ''), q = tok(tr?.q || x.q), o = (tr?.o || x.o).map(tok), why = tok(tr?.why || x.why), note = tr?.note || x.note, done = ans !== undefined, pn = x.pin ? qpinN(m, x.pin) : 0;
+  return `<fieldset class="qq"><div class="qcase"><span class="qn">${en() ? 'Case' : 'Caso'} ${num || qi + 1}</span>${s ? `<p>${esc(s)}</p>` : ''}${pn ? `<button type="button" class="qpin" data-act="qpin" data-k="${m.id}:${x.pin}"><span class="qpn" aria-hidden="true">${pn}</span>${en() ? `See flaw ${pn} in the scene above` : `Veja o marcador ${pn} na cena acima`}</button>` : ''}</div>
+  <legend>${esc(q)}</legend>${o.map((op, oi) => `<label class="qo ${done ? (oi === x.a ? 'right' : oi === ans ? 'bad' : '') : ''}"><input type="radio" name="q-${m.id}-${qi}" value="${oi}" ${done ? 'disabled' : ''} ${ans === oi ? 'checked' : ''}> ${esc(op)}</label>`).join('')}
+  ${done ? `<div class="box ${ans === x.a ? 'g' : 'r'}" role="status"><h4>${ans === x.a ? esc(T.puns.ok) : esc(T.puns.fail)}</h4><p style="margin:0">${esc(why)}</p>${note ? `<p class="qnote"><b>${en() ? 'Legal note' : 'Nota legal'}:</b> ${esc(note)}</p>` : ''}</div>` : `<button class="btn" data-act="qa" data-m="${m.id}" data-q="${qi}">${L.check}</button>`}</fieldset>`;
 }
 function planBox(m) {
   const a = m.aula; return `<section class="band plan"><div class="wrap"><h2>${L.lessonPlan}</h2><p><b>${L.objective}:</b> ${esc(a.obj)} · <b>${L.duration}:</b> ${esc(a.dur)}</p><ol>${a.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><h3>${L.discussion}</h3><ul>${a.disc.map(s => `<li>${esc(s)}</li>`).join('')}</ul><button class="btn ghost" data-act="copyplan" data-id="${m.id}">${L.copyPlan}</button></div></section>`;
@@ -434,6 +440,7 @@ document.addEventListener('click', async e => {
   else if (act === 'gnext' || act === 'gprev') { const k = G.keys[G.i + (act === 'gnext' ? 1 : -1)]; if (k) openGuide(k) }
   else if (act === 'gfix') { D.labFix = !D.labFix; save(); const k = G.keys[G.i]; render(); openGuide(k) }
   else if (act === 'qa') { const m = MOD[a.dataset.m], qi = +a.dataset.q, ch = $(`input[name="q-${m.id}-${qi}"]:checked`); if (!ch) { toast(en() ? 'Pick an option.' : 'Escolha uma opção.'); return } const first = (D.quiz[m.id] || {})[qi] === undefined; (D.quiz[m.id] ||= {})[qi] = +ch.value; (D.qround[m.id] ||= {})[qi] = +ch.value; const st = mstat(m); if (st.ans === QN && st.ok >= QPASS) D.qpass[m.id] = true; save(); toast(+ch.value === m.quiz[qi].a ? `${T.puns.ok}${first ? ' +20' : ''}` : T.puns.fail); checkMedals(); const k = draw(m).indexOf(qi) + 1; a.closest('fieldset').outerHTML = quizQ(m, m.quiz[qi], qi, +ch.value, trMod(m)?.quiz?.[qi], k); if (st.ans === QN) render() }
+  else if (act === 'qpin') { const p = $(`.scene .pin[data-pin="${a.dataset.k}"]`); if (p) { p.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setTimeout(() => p.click(), 350) } }
   else if (act === 'qnew') { const m = MOD[a.dataset.m]; draw(m, true); render(); setTimeout(() => $('.quiz')?.scrollIntoView({ block: 'start' }), 30) }
   else if (act === 'copyplan') { const m = MOD[a.dataset.id], x = m.aula; copy(`${m.t}\n${L.objective}: ${x.obj}\n${L.duration}: ${x.dur}\n\n${x.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n${L.discussion}:\n${x.disc.map(s => '- ' + s).join('\n')}`) }
   else if (act === 'gen') genRun();
@@ -445,7 +452,7 @@ document.addEventListener('click', async e => {
   else if (act === 'tr' || act === 'trlab') {
     if (!AI) return; a.disabled = true; a.textContent = L.thinking;
     try {
-      if (act === 'tr') { const m = MOD[a.dataset.id]; const src = { sum: m.sum[D.level], errs: m.errs.map(x => ({ t: x.t, simple: x.simple, wrong: x.wrong, fix: x.fix, adv: x.adv, law: x.law })), quiz: m.quiz.map(q => ({ q: q.q, o: q.o, why: q.why })) }; const v = await AI.json('Translate every string value in this JSON from Brazilian Portuguese to English. Keep the same keys, array lengths and order. Keep legal citations recognizable (e.g. "LGPD art. 46"). Return only the JSON.\n' + JSON.stringify(src), { cache: true }); D.tr[m.id] = { sum: { [D.level]: v.sum }, errs: v.errs, quiz: v.quiz } }
+      if (act === 'tr') { const m = MOD[a.dataset.id]; const src = { sum: m.sum[D.level], errs: m.errs.map(x => ({ t: x.t, simple: x.simple, wrong: x.wrong, fix: x.fix, adv: x.adv, law: x.law })), quiz: m.quiz.map(q => ({ s: q.s, q: q.q, o: q.o, why: q.why, note: q.note || '' })) }; const v = await AI.json('Translate every string value in this JSON from Brazilian Portuguese to English. Keep the same keys, array lengths and order. Keep legal citations recognizable (e.g. "LGPD art. 46"). Return only the JSON.\n' + JSON.stringify(src), { cache: true }); D.tr[m.id] = { sum: { [D.level]: v.sum }, errs: v.errs, quiz: v.quiz } }
       else { const v = await AI.json('Translate every string value in this JSON array from Brazilian Portuguese to English. Keep keys, length and order. Return only the JSON.\n' + JSON.stringify(LAB.map(x => ({ t: x.t, simple: x.simple, wrong: x.wrong, fix: x.fix, adv: x.adv, law: x.law }))), { cache: true }); D.tr.lab = v }
       save(); render();
     } catch (err) { a.disabled = false; a.textContent = L.translate; toast(L.unavailable) }
